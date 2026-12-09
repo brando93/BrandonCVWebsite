@@ -77,34 +77,26 @@
 
   const projects = [
     {
+      icon: 'bi-robot', title: 'Training Humanoid Football',
+      media: 'https://raw.githubusercontent.com/brando93/training-humanoid-football/main/docs/media/progreso/01-2026-11-22-imita-cmu.gif',
+      mediaAlt: 'Simulated humanoid imitating a kick, one-foot hops and a 90 degree cut',
+      text: 'A physics-simulated humanoid that learns to move like a person and then play football. Every step and kick comes from a neural network applying joint torques. Daily PPO fine-tuning on AWS spot GPUs (Isaac Lab), evaluation in MuJoCo on GitHub Actions, and a PR with clips and metrics for human review on every run.',
+      tech: ['Python','Reinforcement Learning','Isaac Lab','MuJoCo','AWS','GitHub Actions','Claude Code'],
+      link: 'https://github.com/brando93/training-humanoid-football',
+      featured: true
+    },
+    {
       icon: 'bi-globe2', title: 'This website – CV as Code',
       text: 'Static site built with Pug/SCSS, hosted on S3 and provisioned with Terraform. GitHub Actions deploys every branch to DEV and master to PROD.',
       tech: ['Terraform','AWS S3','GitHub Actions','Pug/SCSS'],
       link: 'https://github.com/brando93/BrandonCVWebsite'
     },
     {
-      icon: 'bi-cpu', title: 'Agentic AI for SRE (placeholder)',
+      icon: 'bi-cpu', title: 'Agentic AI for SRE', badge: 'WIP',
       text: 'Automation of day-to-day SRE workflows with Claude, MCP servers and Skills: runbooks, diagnostics and change procedures.',
       tech: ['Claude','MCP','Skills','Python'],
       link: null
-    },
-    {
-      icon: 'bi-gear-wide-connected', title: 'Ansible & Terraform automation (placeholder)',
-      text: 'Reusable playbooks and modules for provisioning and configuring cloud infrastructure.',
-      tech: ['Ansible','Terraform','Linux'],
-      link: 'https://github.com/brando93?tab=repositories'
     }
-  ]
-
-  const skills = [
-    { group: 'Cloud', items: ['AWS','IBM Cloud','OpenShift (ROSA)'] },
-    { group: 'Containers', items: ['Kubernetes','Docker'] },
-    { group: 'IaC & Config', items: ['Terraform','Ansible','Puppet','SaltStack'] },
-    { group: 'CI/CD & GitOps', items: ['ArgoCD','Jenkins','GitLab CI','GitHub Actions'] },
-    { group: 'Observability', items: ['Instana','Grafana'] },
-    { group: 'Scripting', items: ['Python','Bash'] },
-    { group: 'Agentic AI', items: ['Claude','Claude Code','MCP','Skills'] },
-    { group: 'Systems', items: ['Linux (RHEL/SUSE)','AIX','vSphere'] }
   ]
 
   const certs = [
@@ -117,8 +109,7 @@
   const stats = [
     { value: '9+', label: 'years in infrastructure' },
     { value: '5', label: 'companies' },
-    { value: '4', label: 'certifications' },
-    { value: '—', label: 'impact metric (placeholder)' }
+    { value: '4', label: 'certifications' }
   ]
 
 doctype html
@@ -141,6 +132,11 @@ html(lang='en')
         link(href='css/styles.css', rel='stylesheet')
 
     body#top
+        .scroll-progress(aria-hidden='true')
+        .bg-orbs(aria-hidden='true')
+            span.orb.orb-1
+            span.orb.orb-2
+            span.orb.orb-3
 
         //- ---------- Navbar ----------
         nav#mainNav.navbar.navbar-expand-md.fixed-top
@@ -154,14 +150,13 @@ html(lang='en')
                     ul.navbar-nav.ms-auto
                         li.nav-item: a.nav-link(href='#experience') Experience
                         li.nav-item: a.nav-link(href='#projects') Projects
-                        li.nav-item: a.nav-link(href='#skills') Skills
                         li.nav-item: a.nav-link(href='#certifications') Certifications
                         li.nav-item: a.nav-link.nav-cta(href='#contact') Contact
 
         main.container.wrap
 
             //- ---------- Hero ----------
-            header.hero
+            header.hero.hero-intro
                 .hero-avatar(aria-hidden='true')
                     //- Placeholder: replace with img(src='assets/img/profile.jpg', alt='Brandon Rodriguez')
                     span BR
@@ -188,7 +183,7 @@ html(lang='en')
             section.stats(aria-label='Highlights')
                 each s in stats
                     .stat
-                        .stat-value= s.value
+                        .stat-value(data-count=parseInt(s.value), data-suffix=s.value.replace(/[0-9]/g, ''))= s.value
                         .stat-label= s.label
 
             //- ---------- Experience ----------
@@ -198,7 +193,7 @@ html(lang='en')
                     | Experience
                 ol.timeline
                     each job in experience
-                        li.tl-item
+                        li.tl-item.reveal
                             .tl-logo
                                 img(src=job.logo, alt=job.company + ' logo', loading='lazy')
                             .tl-body
@@ -228,41 +223,35 @@ html(lang='en')
                 h2.block-title
                     span.num 02
                     | Featured projects
-                .grid-3
+                .projects
                     each pr in projects
-                        article.card-x
-                            i.card-icon(class=pr.icon)
-                            h3= pr.title
-                            p= pr.text
-                            ul.chips
-                                each t in pr.tech
-                                    li= t
-                            if pr.link
-                                a.card-link(href=pr.link, target='_blank', rel='noopener')
-                                    | View on GitHub
-                                    i.bi-arrow-up-right
-
-            //- ---------- Skills ----------
-            section#skills.block.reveal
-                h2.block-title
-                    span.num 03
-                    | Skills
-                .skills
-                    each g in skills
-                        .skill-row
-                            span.skill-group= g.group
-                            ul.chips
-                                each i in g.items
-                                    li= i
+                        article.card-x.reveal(class=pr.featured ? 'card-featured' : '')
+                            if pr.media
+                                .card-media
+                                    img(src=pr.media, alt=pr.mediaAlt, loading='lazy')
+                            .card-content
+                                .card-top
+                                    i.card-icon(class=pr.icon)
+                                    if pr.badge
+                                        span.badge-wip= pr.badge
+                                h3= pr.title
+                                p= pr.text
+                                ul.chips
+                                    each t in pr.tech
+                                        li= t
+                                if pr.link
+                                    a.card-link(href=pr.link, target='_blank', rel='noopener')
+                                        | View on GitHub 
+                                        i.bi-arrow-up-right
 
             //- ---------- Certifications ----------
             section#certifications.block.reveal
                 h2.block-title
-                    span.num 04
+                    span.num 03
                     | Certifications
                 .grid-4
                     each c in certs
-                        .cert
+                        .cert.reveal
                             img(src=c.img, alt=c.name + ' badge', loading='lazy')
                             div
                                 h3= c.name
