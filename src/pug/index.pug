@@ -1,369 +1,302 @@
+//- ============================================================
+//- Brandon Rodriguez – CV website v2 (dark, single column)
+//- Content lives in the data blocks below: edit them, not the markup.
+//- Items marked "placeholder" are waiting for real content.
+//- ============================================================
+
+-
+  const experience = [
+    {
+      company: 'IBM', logo: 'assets/img/companies/ibm2026.png',
+      role: 'Site Reliability Engineer', dates: '2024 – Present', location: 'Costa Rica',
+      positions: [
+        {
+          title: 'SRE – IBM Security Verify', dates: 'Aug 2025 – Present',
+          bullets: [
+            'Keep IBM\'s cloud-based IAM platform reliable and performant across OpenShift (ROSA), AWS and IBM Cloud.',
+            'Automate infrastructure and microservice deployments with Terraform, Ansible and ArgoCD.',
+            'Improve CI/CD workflows and build automation with prompt coding (Claude, internal Agentic AI MCP/Skills).'
+          ],
+          tech: ['Terraform','Ansible','ArgoCD','Jenkins','GitLab','OpenShift (ROSA)','Kubernetes','IBM Cloud','AWS','Claude','MCP/Skills']
+        },
+        {
+          title: 'SRE – IBM Maximo SaaS', dates: 'Jan 2024 – Aug 2025',
+          bullets: [
+            'Owned reliability, scalability and performance of Maximo SaaS infrastructure and microservices.',
+            'Troubleshot application-level integrations: JMS/Kafka, SSO/SAML, LDAP and SMTP.'
+          ],
+          tech: ['OpenShift (ROSA)','IBM Cloud','AWS','Kubernetes','DB2','MongoDB','MCSP CI/CD','Instana','Grafana']
+        }
+      ]
+    },
+    {
+      company: 'VMware', logo: 'assets/img/companies/vmware.png',
+      role: 'Cloud Site Reliability Engineer II', dates: '2021 – 2023',
+      positions: [{
+        bullets: [
+          'Maintained internal infrastructure: CDN, load balancers, VMs and vCenter/ESXi.',
+          'Managed configuration and new features as code with Puppet and SaltStack.'
+        ],
+        tech: ['Puppet','SaltStack','vSphere','Load Balancers','CDN','Linux']
+      }]
+    },
+    {
+      company: 'Citi', logo: 'assets/img/companies/citibank.png',
+      role: 'L3 Unix/Linux Engineer → OpenShift Engineer', dates: '2020 – 2021',
+      positions: [{
+        bullets: [
+          'Supported critical applications on OpenShift: pipelines, deployments, pods, services and secrets.',
+          'Patched and hardened Kubernetes nodes; kept the platform secure and highly available.',
+          'Automated VM patching and operations with scripting for the L3 Unix/Linux team.'
+        ],
+        tech: ['OpenShift','Kubernetes','RHEL','Bash','Patching']
+      }]
+    },
+    {
+      company: 'IBM', logo: 'assets/img/companies/ibm2018.png',
+      role: 'Cloud Unix System Engineer', dates: '2018 – 2020',
+      positions: [{
+        bullets: [
+          'Supported thousands of Linux/AIX client VMs in IBM Cloud with high-availability commitments.',
+          'Patched AIX/SUSE systems alongside SAP administrators; handled high-severity cluster incidents.'
+        ],
+        tech: ['AIX','SUSE','RHEL','SAP','Bash']
+      }]
+    },
+    {
+      company: 'DXC', logo: 'assets/img/companies/dxc.png',
+      role: 'Linux System Administrator', dates: '2016 – 2017',
+      positions: [{
+        bullets: [
+          'Managed hundreds of Linux VMs on vSphere: patching, Bash automation and weekend on-call.'
+        ],
+        tech: ['Linux','vSphere','Bash']
+      }]
+    }
+  ]
+
+  const projects = [
+    {
+      icon: 'bi-globe2', title: 'This website – CV as Code',
+      text: 'Static site built with Pug/SCSS, hosted on S3 and provisioned with Terraform. GitHub Actions deploys every branch to DEV and master to PROD.',
+      tech: ['Terraform','AWS S3','GitHub Actions','Pug/SCSS'],
+      link: 'https://github.com/brando93/BrandonCVWebsite'
+    },
+    {
+      icon: 'bi-cpu', title: 'Agentic AI for SRE (placeholder)',
+      text: 'Automation of day-to-day SRE workflows with Claude, MCP servers and Skills: runbooks, diagnostics and change procedures.',
+      tech: ['Claude','MCP','Skills','Python'],
+      link: null
+    },
+    {
+      icon: 'bi-gear-wide-connected', title: 'Ansible & Terraform automation (placeholder)',
+      text: 'Reusable playbooks and modules for provisioning and configuring cloud infrastructure.',
+      tech: ['Ansible','Terraform','Linux'],
+      link: 'https://github.com/brando93?tab=repositories'
+    }
+  ]
+
+  const skills = [
+    { group: 'Cloud', items: ['AWS','IBM Cloud','OpenShift (ROSA)'] },
+    { group: 'Containers', items: ['Kubernetes','Docker'] },
+    { group: 'IaC & Config', items: ['Terraform','Ansible','Puppet','SaltStack'] },
+    { group: 'CI/CD & GitOps', items: ['ArgoCD','Jenkins','GitLab CI','GitHub Actions'] },
+    { group: 'Observability', items: ['Instana','Grafana'] },
+    { group: 'Scripting', items: ['Python','Bash'] },
+    { group: 'Agentic AI', items: ['Claude','Claude Code','MCP','Skills'] },
+    { group: 'Systems', items: ['Linux (RHEL/SUSE)','AIX','vSphere'] }
+  ]
+
+  const certs = [
+    { name: 'Claude Certified Developer – Foundations', org: 'Anthropic', id: 'd66db4ff-bc0b-4d01-acde-cba2365a66fb', img: 'assets/img/certifications/claude-developer.png' },
+    { name: 'Certified Kubernetes Administrator (CKA)', org: 'Linux Foundation', id: 'LF-xzcc59lbnf', img: 'assets/img/certifications/kubernetes-cka.png' },
+    { name: 'AWS Solutions Architect – Associate', org: 'Amazon Web Services', id: '20081a21-7d12-4226-bf35-67edab0d66ff', img: 'assets/img/certifications/aws-saa.png' },
+    { name: 'Terraform Associate', org: 'HashiCorp', id: 'a533f2cb6e8d', img: 'assets/img/certifications/terraform.png' }
+  ]
+
+  const stats = [
+    { value: '9+', label: 'years in infrastructure' },
+    { value: '5', label: 'companies' },
+    { value: '4', label: 'certifications' },
+    { value: '—', label: 'impact metric (placeholder)' }
+  ]
+
 doctype html
 html(lang='en')
-
     head
-
         meta(charset='utf-8')
-        meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        title Brandon Rodriguez – Site Reliability Engineer
         meta(name='description', content='Brandon Rodriguez – Site Reliability Engineer with 9+ years of experience in cloud infrastructure, OpenShift/Kubernetes, Terraform, Ansible and Agentic AI automation with Claude.')
         meta(name='author', content='Brandon Rodriguez')
-
-        // Open Graph (link previews on LinkedIn, Slack, WhatsApp)
+        meta(name='theme-color', content='#0b0f17')
         meta(property='og:type', content='website')
         meta(property='og:title', content='Brandon Rodriguez – Site Reliability Engineer')
-        meta(property='og:description', content='SRE / DevOps Engineer · 9+ years · Cloud, Kubernetes, IaC & Agentic AI')
-        meta(property='og:image', content='http://bran-website-prod.s3-website-us-east-1.amazonaws.com/assets/img/bg-masthead.jpg')
-
-        title Brandon Rodriguez – Site Reliability Engineer
-
-        // Favicon
+        meta(property='og:description', content='SRE · 9+ years · Cloud, Kubernetes, IaC & Agentic AI')
         link(rel='icon', href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>')
-
-        // Bootstrap Icons
-        link(href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css', rel='stylesheet')
-
-        // Google fonts
-        link(href='https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700', rel='stylesheet')
-        link(href='https://fonts.googleapis.com/css?family=Merriweather:400,300,300italic,400italic,700,700italic', rel='stylesheet', type='text/css')
-
-        // SimpleLightbox plugin CSS
-        link(href='https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.css', rel='stylesheet')
-
-        // Core theme CSS (includes Bootstrap)
+        link(rel='preconnect', href='https://fonts.googleapis.com')
+        link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+        link(href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap', rel='stylesheet')
+        link(href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', rel='stylesheet')
         link(href='css/styles.css', rel='stylesheet')
 
-    body#page-top
+    body#top
 
-        // Navigation
-        nav#mainNav.navbar.navbar-expand-lg.navbar-light.fixed-top.py-3
-            .container.px-4.px-lg-5
-                a.navbar-brand(href='#page-top') Brandon Rodriguez
-                button.navbar-toggler.navbar-toggler-right(type='button', data-bs-toggle='collapse', data-bs-target='#navbarResponsive', aria-controls='navbarResponsive', aria-expanded='false', aria-label='Toggle navigation')
-                    span.navbar-toggler-icon
-                #navbarResponsive.collapse.navbar-collapse
-                    ul.navbar-nav.ms-auto.my-2.my-lg-0
-                        li.nav-item
-                            a.nav-link(href='#about') About Me
-                        li.nav-item
-                            a.nav-link(href='#skills') Skills
-                        li.nav-item
-                            a.nav-link(href='#experience') Work Experience
-                        li.nav-item
-                            a.nav-link(href='#certifications') Certifications
-                        li.nav-item
-                            a.nav-link(href='#repositories') Projects
-                        li.nav-item
-                            a.nav-link(href='#contact') Contact
+        //- ---------- Navbar ----------
+        nav#mainNav.navbar.navbar-expand-md.fixed-top
+            .container.wrap
+                a.navbar-brand(href='#top')
+                    span.brand-mark BR
+                    span.d-none.d-sm-inline Brandon Rodriguez
+                button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navLinks', aria-controls='navLinks', aria-expanded='false', aria-label='Toggle navigation')
+                    i.bi-list
+                #navLinks.collapse.navbar-collapse
+                    ul.navbar-nav.ms-auto
+                        li.nav-item: a.nav-link(href='#experience') Experience
+                        li.nav-item: a.nav-link(href='#projects') Projects
+                        li.nav-item: a.nav-link(href='#skills') Skills
+                        li.nav-item: a.nav-link(href='#certifications') Certifications
+                        li.nav-item: a.nav-link.nav-cta(href='#contact') Contact
 
-        // Masthead
-        header.masthead
-            .container.px-4.px-lg-5.h-100
-                .row.gx-4.gx-lg-5.h-100.align-items-center.justify-content-center.text-center
-                    .col-lg-8.align-self-end
-                        h1.text-white.font-weight-bold Brandon Rodriguez
-                        hr.divider
-                    .col-lg-8.align-self-baseline
-                        p.text-white-75.mb-5
-                            | Site Reliability Engineer · 9+ years · Cloud, Kubernetes &amp; Agentic AI
-                        a.btn.btn-primary.btn-xl(href='#about') Learn More
+        main.container.wrap
 
-        // About
-        section#about.page-section.bg-primary
-            .container.px-4.px-lg-5
-                .row.gx-4.gx-lg-5.justify-content-center
-                    .col-lg-8.text-center
-                        h2.text-white.mt-0 About Me
-                        hr.divider.divider-light
-                        p.text-white-75.mb-4
-                            | Site Reliability Engineer with 9+ years of experience, from UNIX/Linux engineering to cloud and platform reliability at IBM, VMware and Citi. I keep critical SaaS platforms highly available on OpenShift (ROSA), AWS and IBM Cloud, automate everything with Infrastructure as Code, and build Agentic AI automation with Claude, MCP servers and Skills.
-                        .row.mt-4
-                            .col-md-6.col-lg-3.mb-3
-                                .text-white-75
-                                    i.bi-cloud-check.fs-3.mb-2
-                                    p.mb-0
-                                        strong Cloud Platform
-                                    p.small AWS | IBM Cloud | OpenShift (ROSA)
-                            .col-md-6.col-lg-3.mb-3
-                                .text-white-75
-                                    i.bi-diagram-3.fs-3.mb-2
-                                    p.mb-0
-                                        strong Infrastructure
-                                    p.small Terraform | Ansible | Docker | Kubernetes
-                            .col-md-6.col-lg-3.mb-3
-                                .text-white-75
-                                    i.bi-git.fs-3.mb-2
-                                    p.mb-0
-                                        strong CI/CD &amp; GitOps
-                                    p.small ArgoCD | Jenkins | GitLab | GitHub Actions
-                            .col-md-6.col-lg-3.mb-3
-                                .text-white-75
-                                    i.bi-cpu.fs-3.mb-2
-                                    p.mb-0
-                                        strong Agentic AI
-                                    p.small Claude | MCP | Skills
-                        a.btn.btn-light.btn-xl(href='#skills') View Technical Skills
+            //- ---------- Hero ----------
+            header.hero.reveal
+                .hero-avatar(aria-hidden='true')
+                    //- Placeholder: replace with img(src='assets/img/profile.jpg', alt='Brandon Rodriguez')
+                    span BR
+                .hero-text
+                    p.eyebrow
+                        span.status-dot
+                        | Based in Costa Rica · Remote-friendly
+                    h1 Brandon Rodriguez
+                    p.hero-role Site Reliability Engineer · 9+ years
+                    p.hero-pitch
+                        | I keep critical SaaS platforms reliable on
+                        strong OpenShift, AWS and IBM Cloud
+                        | , automate everything as code, and build
+                        strong Agentic AI automation with Claude
+                        | .
+                    .hero-actions
+                        button.btn-x.btn-primary-x(type='button', onclick='window.print()')
+                            i.bi-download
+                            | Download CV (PDF)
+                        a.btn-x.btn-ghost-x(href='https://www.linkedin.com/in/brandonrodriguezfernandez', target='_blank', rel='noopener')
+                            i.bi-linkedin
+                            | LinkedIn
+                        a.btn-x.btn-ghost-x(href='mailto:brandonrodriguez_93@hotmail.com')
+                            i.bi-envelope
+                            | Email
 
-        // Services
-        section#skills.page-section
-            .container.px-4.px-lg-5
-                h2.text-center.mt-0 Technical Skills
-                hr.divider
-                .row.gx-4.gx-lg-5
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-gear-fill.fs-1.text-primary
-                            h3.h4.mb-2
-                                a(href='https://github.com/brando93?tab=repositories&q=ansible', target='_blank', style='text-decoration: none; color: inherit;') Ansible
-                            p.text-muted.mb-0 Configuration management, infrastructure automation, and orchestration at scale
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-code-slash.fs-1.text-primary
-                            h3.h4.mb-2 Python
-                            p.text-muted.mb-0 Automation scripts, API integrations, and DevOps tooling development
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-terminal.fs-1.text-primary
-                            h3.h4.mb-2 Bash
-                            p.text-muted.mb-0 System administration, deployment scripts, and process automation
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-box-seam.fs-1.text-primary
-                            h3.h4.mb-2 Kubernetes
-                            p.text-muted.mb-0 Container orchestration, microservices deployment, and cluster management
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-layers.fs-1.text-primary
-                            h3.h4.mb-2 Terraform
-                            p.text-muted.mb-0 Infrastructure as Code for AWS and IBM Cloud, reusable modules and state management
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-hdd-stack.fs-1.text-primary
-                            h3.h4.mb-2 OpenShift
-                            p.text-muted.mb-0 Operating ROSA clusters for SaaS platforms: deployments, upgrades, and troubleshooting
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-graph-up.fs-1.text-primary
-                            h3.h4.mb-2 Observability
-                            p.text-muted.mb-0 Monitoring and alerting with Instana and Grafana to keep services reliable
-                    .col-lg-3.col-md-6.text-center
-                        .mt-5
-                            .mb-2
-                                i.bi-cpu.fs-1.text-primary
-                            h3.h4.mb-2 Agentic AI
-                            p.text-muted.mb-0 Automating SRE workflows with Claude, MCP servers, and custom Skills
+            //- ---------- Stats ----------
+            section.stats.reveal(aria-label='Highlights')
+                each s in stats
+                    .stat
+                        .stat-value= s.value
+                        .stat-label= s.label
 
-        // Work Experience
-        section#experience.page-section.bg-light
-            .container.px-4.px-lg-5
-                h2.text-center.mt-0 Work Experience
-                hr.divider
-                .row.gx-4.gx-lg-5.justify-content-center
-                    .col-lg-10
-                        .accordion#experienceAccordion
+            //- ---------- Experience ----------
+            section#experience.block.reveal
+                h2.block-title
+                    span.num 01
+                    | Experience
+                ol.timeline
+                    each job in experience
+                        li.tl-item
+                            .tl-logo
+                                img(src=job.logo, alt=job.company + ' logo', loading='lazy')
+                            .tl-body
+                                .tl-head
+                                    div
+                                        h3= job.role
+                                        p.tl-company
+                                            = job.company
+                                            if job.location
+                                                |  · #{job.location}
+                                    span.tl-dates= job.dates
+                                each p in job.positions
+                                    .tl-position
+                                        if p.title
+                                            h4
+                                                = p.title
+                                                span.tl-sub= p.dates
+                                        ul.tl-bullets
+                                            each b in p.bullets
+                                                li= b
+                                        ul.chips
+                                            each t in p.tech
+                                                li= t
 
+            //- ---------- Projects ----------
+            section#projects.block.reveal
+                h2.block-title
+                    span.num 02
+                    | Featured projects
+                .grid-3
+                    each pr in projects
+                        article.card-x
+                            i.card-icon(class=pr.icon)
+                            h3= pr.title
+                            p= pr.text
+                            ul.chips
+                                each t in pr.tech
+                                    li= t
+                            if pr.link
+                                a.card-link(href=pr.link, target='_blank', rel='noopener')
+                                    | View on GitHub
+                                    i.bi-arrow-up-right
 
-                            // IBM - Current
-                            .accordion-item.border-0.shadow-sm.mb-3
-                                h2.accordion-header#headingIBM
-                                    button.accordion-button.collapsed(
-                                        type='button',
-                                        data-bs-toggle='collapse',
-                                        data-bs-target='#collapseIBM',
-                                        aria-expanded='false',
-                                        aria-controls='collapseIBM')
-                                        .d-flex.align-items-center.w-100
-                                            img(src='assets/img/companies/ibm2026.png', alt='IBM Logo', style='width: 50px; height: 50px; object-fit: contain; margin-right: 1rem;')
-                                            div
-                                                strong Site Reliability Engineer (Maximo SaaS → IBM Verify)
-                                                .text-muted.small IBM | 2024 - Present
-                                #collapseIBM.accordion-collapse.collapse(
-                                    aria-labelledby='headingIBM',data-bs-parent='#experienceAccordion')
-                                    .accordion-body
-                                        p
-                                            strong SRE – IBM Security Verify (Aug 2025 - Present):
-                                            |  Ensuring the reliability and performance of IBM's cloud-based IAM platform. I manage and automate infrastructure, deploy microservices, monitor systems, and improve CI/CD workflows, while developing automation with prompt coding.
-                                        p.small.text-muted
-                                            | Terraform · Ansible · Linux · ArgoCD · Jenkins · GitLab · GitHub · Docker · OpenShift (ROSA) · Kubernetes · IBM Cloud · AWS · Claude · Internal Agentic AI MCP/Skills
-                                        p
-                                            strong SRE – IBM Maximo SaaS (Jan 2024 - Aug 2025):
-                                            |  Responsible for the reliability, scalability, and performance of Maximo's infrastructure and microservices. At the application level, troubleshot configuration and integration issues such as JMS/Kafka, SSO/SAML, LDAP, and SMTP.
-                                        p.small.text-muted.mb-0
-                                            | OpenShift (ROSA) · IBM Cloud · AWS · Kubernetes · DB2 · MongoDB · CI/CD (MCSP) · Instana · Grafana
-                            
+            //- ---------- Skills ----------
+            section#skills.block.reveal
+                h2.block-title
+                    span.num 03
+                    | Skills
+                .skills
+                    each g in skills
+                        .skill-row
+                            span.skill-group= g.group
+                            ul.chips
+                                each i in g.items
+                                    li= i
 
-                            // VMware
-                            .accordion-item.border-0.shadow-sm.mb-3
-                                h2.accordion-header#headingVMware
-                                    button.accordion-button.collapsed(type='button', data-bs-toggle='collapse', data-bs-target='#collapseVMware', aria-expanded='false', aria-controls='collapseVMware')
-                                        .d-flex.align-items-center.w-100
-                                            img(src='assets/img/companies/vmware.png', alt='VMware Logo', style='width: 50px; height: 50px; object-fit: contain; margin-right: 1rem;')
-                                            div
-                                                strong Cloud Site Reliability Engineer II
-                                                .text-muted.small VMware | 2021 - 2023
-                                #collapseVMware.accordion-collapse.collapse(aria-labelledby='headingVMware', data-bs-parent='#experienceAccordion')
-                                    .accordion-body
-                                        p I took on a key role in maintaining the company's internal infrastructure, which included CDN, Load Balancers, VMs, some vCenter/ESXi. To streamline operations, utilizing automation and Infrastructure as Code (IaC) tools such as: Puppet and SaltStack, effectively managing and implementing new features.
-                                        p.mb-0 My focus on quality and innovation helped ensure that the company's internal environment was highly secure, reliable, and scalable.
-                            
-                            // Citi Bank
-                            .accordion-item.border-0.shadow-sm.mb-3
-                                h2.accordion-header#headingCiti
-                                    button.accordion-button.collapsed(type='button', data-bs-toggle='collapse', data-bs-target='#collapseCiti', aria-expanded='false', aria-controls='collapseCiti')
-                                        .d-flex.align-items-center.w-100
-                                            img(src='assets/img/companies/citibank.png', alt='Citi Bank Logo', style='width: 50px; height: 50px; object-fit: contain; margin-right: 1rem;')
-                                            div
-                                                strong L3 Unix/Linux System Engineer → OpenShift Engineer
-                                                .text-muted.small Citi Bank | 2020 - 2021
-                                #collapseCiti.accordion-collapse.collapse(aria-labelledby='headingCiti', data-bs-parent='#experienceAccordion')
-                                    .accordion-body
-                                        p
-                                            strong L3 Unix/Linux System Engineer (2020):
-                                            |  In charge of organization's cloud environment, focusing on virtual machines to ensure high availability and resolve critical availability issues. My responsibilities included patching, automating processes, and developing scripts to streamline operations and enhance team productivity.
-                                        p.mb-0
-                                            strong OpenShift Engineer (2020 - 2021):
-                                            |  Transitioned to supporting critical applications hosted in OpenShift pods. I collaborated closely with developers, actively working to troubleshoot and resolve issues related to their pipeline, deployments, pods, services, and secrets. Additionally, I was responsible for patching and maintaining Kubernetes nodes and ensuring the overall OpenShift environment was highly secure and available.
-                            
-                            // IBM Cloud Unix
-                            .accordion-item.border-0.shadow-sm.mb-3
-                                h2.accordion-header#headingIBMCloud
-                                    button.accordion-button.collapsed(type='button', data-bs-toggle='collapse', data-bs-target='#collapseIBMCloud', aria-expanded='false', aria-controls='collapseIBMCloud')
-                                        .d-flex.align-items-center.w-100
-                                            img(src='assets/img/companies/ibm2018.png', alt='IBM Logo', style='width: 50px; height: 50px; object-fit: contain; margin-right: 1rem;')
-                                            div
-                                                strong Cloud Unix System Engineer
-                                                .text-muted.small IBM | 2018 - 2020
-                                #collapseIBMCloud.accordion-collapse.collapse(aria-labelledby='headingIBMCloud', data-bs-parent='#experienceAccordion')
-                                    .accordion-body
-                                        p I provided support to thousands of Linux/AIX clients' virtual machines within IBM's cloud environment, collaborating with clients and stakeholders to ensure high availability of critical systems. Automating daily tasks, also worked closely with SAP administrators to patch AIX/SUSE systems.
-                                        p.mb-0 In the event of high-criticality issues affecting a cluster, I acted rapidly to ensure that IBM did not lose money on uptime for clients' systems.
-                            
-                            // DXC
-                            .accordion-item.border-0.shadow-sm.mb-3
-                                h2.accordion-header#headingDXC
-                                    button.accordion-button.collapsed(type='button', data-bs-toggle='collapse', data-bs-target='#collapseDXC', aria-expanded='false', aria-controls='collapseDXC')
-                                        .d-flex.align-items-center.w-100
-                                            img(src='assets/img/companies/dxc.png', alt='DXC Logo', style='width: 50px; height: 50px; object-fit: contain; margin-right: 1rem;')
-                                            div
-                                                strong Linux System Administrator
-                                                .text-muted.small DXC | 2016 - 2017
-                                #collapseDXC.accordion-collapse.collapse(aria-labelledby='headingDXC', data-bs-parent='#experienceAccordion')
-                                    .accordion-body
-                                        p I managed and provided support for hundreds of Linux cloud VMs under vSphere. I was responsible for regular patching of these servers and automated daily tasks using Bash scripting.
-                                        p.mb-0 In addition, I participated in an on-call rotation for weekends to ensure that any issues or critical incidents were handled promptly and effectively.
+            //- ---------- Certifications ----------
+            section#certifications.block.reveal
+                h2.block-title
+                    span.num 04
+                    | Certifications
+                .grid-4
+                    each c in certs
+                        .cert
+                            img(src=c.img, alt=c.name + ' badge', loading='lazy')
+                            div
+                                h3= c.name
+                                p.cert-org= c.org
+                                p.cert-id
+                                    | ID:
+                                    code= c.id
 
+            //- ---------- Contact ----------
+            section#contact.block.contact.reveal
+                h2 Let's work together
+                p Interested in SRE, platform or Agentic AI automation roles. The fastest way to reach me is email or LinkedIn.
+                .hero-actions.justify-content-center
+                    a.btn-x.btn-primary-x(href='mailto:brandonrodriguez_93@hotmail.com')
+                        i.bi-envelope
+                        | brandonrodriguez_93@hotmail.com
+                    a.btn-x.btn-ghost-x(href='https://www.linkedin.com/in/brandonrodriguezfernandez', target='_blank', rel='noopener')
+                        i.bi-linkedin
+                        | LinkedIn
+                    a.btn-x.btn-ghost-x(href='https://github.com/brando93', target='_blank', rel='noopener')
+                        i.bi-github
+                        | GitHub
 
-        // Certifications
-        section#certifications.page-section
-            .container.px-4.px-lg-5
-                h2.text-center.mt-0 Certifications
-                hr.divider
-                .row.gx-4.gx-lg-5.justify-content-center
-                    .col-lg-10
-                        .row.mb-4
-                            .col-md-6.col-lg-3.mb-4
-                                .card.h-100.border-0.shadow-sm
-                                    .card-body.text-center
-                                        .mb-3
-                                            img(src='assets/img/certifications/kubernetes-cka.png', alt='Kubernetes CKA Logo', style='width: 80px; height: 80px; object-fit: contain;')
-                                        h5.card-title.mb-3 Certified Kubernetes Administrator (CKA)
-                                        p.card-text.small.text-muted.mb-2
-                                            strong ID:
-                                            |  LF-xzcc59lbnf
-                                        p.card-text.small Linux Foundation
-                            .col-md-6.col-lg-3.mb-4
-                                .card.h-100.border-0.shadow-sm
-                                    .card-body.text-center
-                                        .mb-3
-                                            img(src='assets/img/certifications/terraform.png', alt='Terraform Logo', style='width: 80px; height: 80px; object-fit: contain;')
-                                        h5.card-title.mb-3 HashiCorp Certified: Terraform Associate
-                                        p.card-text.small.text-muted.mb-2
-                                            strong ID:
-                                            |  a533f2cb6e8d
-                                        p.card-text.small HashiCorp
-                            .col-md-6.col-lg-3.mb-4
-                                .card.h-100.border-0.shadow-sm
-                                    .card-body.text-center
-                                        .mb-3
-                                            img(src='assets/img/certifications/aws-saa.png', alt='AWS Solutions Architect Logo', style='width: 80px; height: 80px; object-fit: contain;')
-                                        h5.card-title.mb-3 AWS Certified Solutions Architect – Associate
-                                        p.card-text.small.text-muted.mb-2
-                                            strong ID:
-                                            |  20081a21-7d12-4226-bf35-67edab0d66ff
-                                        p.card-text.small Amazon Web Services
-                            .col-md-6.col-lg-3.mb-4
-                                .card.h-100.border-0.shadow-sm
-                                    .card-body.text-center
-                                        .mb-3
-                                            img(src='assets/img/certifications/claude-developer.png', alt='Claude Certified Developer - Foundations Badge', style='width: 80px; height: 80px; object-fit: contain;')
-                                        h5.card-title.mb-3 Claude Certified Developer – Foundations
-                                        p.card-text.small.text-muted.mb-2
-                                            strong ID:
-                                            |  d66db4ff-bc0b-4d01-acde-cba2365a66fb
-                                        p.card-text.small Anthropic
-
-        // Repositories
-        section#repositories.page-section
-            .container.px-4.px-lg-5
-                h2.text-center.mt-0 GitHub Projects
-                hr.divider
-                .row.gx-4.gx-lg-5.justify-content-center
-                    .col-lg-8.text-center
-                        p.text-muted.mb-5
-                            | Explore my open-source contributions, automation scripts, and infrastructure projects on GitHub
-                        a.btn.btn-primary.btn-xl(href='https://github.com/brando93', target='_blank')
-                            i.bi-github.me-2
-                            | View GitHub Profile
-
-        // Contact
-        section#contact.page-section
-            .container.px-4.px-lg-5
-                .row.gx-4.gx-lg-5.justify-content-center
-                    .col-lg-8.col-xl-6.text-center
-                        h2.mt-0 Let's Connect!
-                        hr.divider
-                        p.text-muted.mb-5
-                            | Interested in collaborating or have a question? Feel free to reach out!
-                .row.gx-4.gx-lg-5.justify-content-center
-                    .col-lg-4.col-md-6.text-center.mb-5.mb-lg-0
-                        .mb-3
-                            i.bi-envelope-fill.fs-2.text-primary
-                        h4.mb-2 Email
-                        a(href='mailto:brandonrodriguez_93@hotmail.com', style='text-decoration: none;') brandonrodriguez_93@hotmail.com
-                    
-                    .col-lg-4.col-md-6.text-center.mb-5.mb-lg-0
-                        .mb-3
-                            i.bi-linkedin.fs-2.text-primary
-                        h4.mb-2 LinkedIn
-                        a(href='https://www.linkedin.com/in/brandonrodriguezfernandez', target='_blank', style='text-decoration: none;') in/brandonrodriguezfernandez
-                    
-                    .col-lg-4.col-md-6.text-center.mb-5.mb-lg-0
-                        .mb-3
-                            i.bi-github.fs-2.text-primary
-                        h4.mb-2 GitHub
-                        a(href='https://github.com/brando93', target='_blank', style='text-decoration: none;') github.com/brando93
-
-        // Footer
-        footer.bg-light.py-5
-            .container.px-4.px-lg-5
-                .small.text-center.text-muted
-                    | Copyright &copy; 
+        footer.footer
+            .container.wrap
+                span
+                    | ©
                     span#year 2026
-                    |  - Brandon Rodriguez | Site Reliability Engineer
+                    |  Brandon Rodriguez
+                span.footer-meta Built with Pug · Terraform · S3 · GitHub Actions
 
-        // Bootstrap core JS
         script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js')
-
-        // SimpleLightbox plugin JS
-        script(src='https://cdnjs.cloudflare.com/ajax/libs/SimpleLightbox/2.1.0/simpleLightbox.min.js')
-
-        // Core theme JS
         script(src='js/scripts.js')
-        script.
-            document.getElementById('year').textContent = new Date().getFullYear();

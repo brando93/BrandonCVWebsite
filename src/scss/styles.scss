@@ -1,21 +1,12 @@
-// 
-// Styles
-// 
+//
+// Styles – v2
+//
 
-// Import custom variables and override default Bootstrap variables
+// Bootstrap variable overrides
 @import "./variables.scss";
 
-// Import Bootstrap
+// Bootstrap (grid, navbar, collapse, utilities)
 @import "bootstrap/scss/bootstrap.scss";
 
-// Import custom styles
-@import "./global.scss";
-
-// Components
-@import "./components/buttons.scss";
-@import "./components/dividers.scss";
-@import "./components/navbar.scss";
-
-// Sections
-@import "./sections/masthead.scss";
-@import "./sections/portfolio.scss";
+// v2 theme
+@import "./v2.scss";

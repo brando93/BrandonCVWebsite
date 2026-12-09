@@ -1,54 +1,40 @@
 //
-// Scripts
-// 
+// Scripts – v2
+//
+window.addEventListener('DOMContentLoaded', () => {
+    // Navbar background on scroll
+    const nav = document.getElementById('mainNav');
+    const onScroll = () => nav && nav.classList.toggle('navbar-shrink', window.scrollY > 10);
+    onScroll();
+    document.addEventListener('scroll', onScroll, { passive: true });
 
-window.addEventListener('DOMContentLoaded', event => {
+    // Highlight the active section in the nav
+    if (nav && window.bootstrap) {
+        new bootstrap.ScrollSpy(document.body, { target: '#mainNav', rootMargin: '0px 0px -40%' });
+    }
 
-    // Navbar shrink function
-    var navbarShrink = function () {
-        const navbarCollapsible = document.body.querySelector('#mainNav');
-        if (!navbarCollapsible) {
-            return;
-        }
-        if (window.scrollY === 0) {
-            navbarCollapsible.classList.remove('navbar-shrink')
-        } else {
-            navbarCollapsible.classList.add('navbar-shrink')
-        }
-
-    };
-
-    // Shrink the navbar 
-    navbarShrink();
-
-    // Shrink the navbar when page is scrolled
-    document.addEventListener('scroll', navbarShrink);
-
-    // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            rootMargin: '0px 0px -40%',
-        });
-    };
-
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
+    // Close mobile menu after clicking a link
+    const toggler = document.querySelector('.navbar-toggler');
+    document.querySelectorAll('#navLinks .nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (toggler && window.getComputedStyle(toggler).display !== 'none') toggler.click();
         });
     });
 
-    // Activate SimpleLightbox plugin for portfolio items
-    new SimpleLightbox({
-        elements: '#portfolio a.portfolio-box'
-    });
+    // Reveal sections on scroll
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.08 });
+        items.forEach(el => io.observe(el));
+    } else {
+        items.forEach(el => el.classList.add('is-visible'));
+    }
 
+    // Footer year
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
 });
