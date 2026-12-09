@@ -5,10 +5,16 @@ html(lang='en')
 
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
-        meta(name='description', content='')
-        meta(name='author', content='')
+        meta(name='description', content='Brandon Rodriguez – Site Reliability Engineer with 9+ years of experience in cloud infrastructure, OpenShift/Kubernetes, Terraform, Ansible and Agentic AI automation with Claude.')
+        meta(name='author', content='Brandon Rodriguez')
 
-        title Brandon Rodriguez - DevOps Engineer CV
+        // Open Graph (link previews on LinkedIn, Slack, WhatsApp)
+        meta(property='og:type', content='website')
+        meta(property='og:title', content='Brandon Rodriguez – Site Reliability Engineer')
+        meta(property='og:description', content='SRE / DevOps Engineer · 9+ years · Cloud, Kubernetes, IaC & Agentic AI')
+        meta(property='og:image', content='http://bran-website-prod.s3-website-us-east-1.amazonaws.com/assets/img/bg-masthead.jpg')
+
+        title Brandon Rodriguez – Site Reliability Engineer
 
         // Favicon
         link(rel='icon', href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>')
@@ -58,7 +64,7 @@ html(lang='en')
                         hr.divider
                     .col-lg-8.align-self-baseline
                         p.text-white-75.mb-5
-                            | DevOps Engineer 
+                            | Site Reliability Engineer · 9+ years · Cloud, Kubernetes &amp; Agentic AI
                         a.btn.btn-primary.btn-xl(href='#about') Learn More
 
         // About
@@ -69,26 +75,32 @@ html(lang='en')
                         h2.text-white.mt-0 About Me
                         hr.divider.divider-light
                         p.text-white-75.mb-4
-                            | DevOps Engineer specializing in cloud infrastructure automation, CI/CD pipeline optimization, and container orchestration. Proven track record in implementing Infrastructure as Code solutions, reducing deployment times, and improving system reliability. Passionate about building scalable, secure, and efficient cloud-native applications.
+                            | Site Reliability Engineer with 9+ years of experience, from UNIX/Linux engineering to cloud and platform reliability at IBM, VMware and Citi. I keep critical SaaS platforms highly available on OpenShift (ROSA), AWS and IBM Cloud, automate everything with Infrastructure as Code, and build Agentic AI automation with Claude, MCP servers and Skills.
                         .row.mt-4
-                            .col-md-4.mb-3
+                            .col-md-6.col-lg-3.mb-3
                                 .text-white-75
                                     i.bi-cloud-check.fs-3.mb-2
                                     p.mb-0
                                         strong Cloud Platform
-                                    p.small AWS
-                            .col-md-4.mb-3
+                                    p.small AWS | IBM Cloud | OpenShift (ROSA)
+                            .col-md-6.col-lg-3.mb-3
                                 .text-white-75
                                     i.bi-diagram-3.fs-3.mb-2
                                     p.mb-0
                                         strong Infrastructure
-                                    p.small Terraform | Ansible | Docker
-                            .col-md-4.mb-3
+                                    p.small Terraform | Ansible | Docker | Kubernetes
+                            .col-md-6.col-lg-3.mb-3
                                 .text-white-75
                                     i.bi-git.fs-3.mb-2
                                     p.mb-0
-                                        strong CI/CD
-                                    p.small Jenkins | GitHub Actions
+                                        strong CI/CD &amp; GitOps
+                                    p.small ArgoCD | Jenkins | GitLab | GitHub Actions
+                            .col-md-6.col-lg-3.mb-3
+                                .text-white-75
+                                    i.bi-cpu.fs-3.mb-2
+                                    p.mb-0
+                                        strong Agentic AI
+                                    p.small Claude | MCP | Skills
                         a.btn.btn-light.btn-xl(href='#skills') View Technical Skills
 
         // Services
@@ -122,6 +134,30 @@ html(lang='en')
                                 i.bi-box-seam.fs-1.text-primary
                             h3.h4.mb-2 Kubernetes
                             p.text-muted.mb-0 Container orchestration, microservices deployment, and cluster management
+                    .col-lg-3.col-md-6.text-center
+                        .mt-5
+                            .mb-2
+                                i.bi-layers.fs-1.text-primary
+                            h3.h4.mb-2 Terraform
+                            p.text-muted.mb-0 Infrastructure as Code for AWS and IBM Cloud, reusable modules and state management
+                    .col-lg-3.col-md-6.text-center
+                        .mt-5
+                            .mb-2
+                                i.bi-hdd-stack.fs-1.text-primary
+                            h3.h4.mb-2 OpenShift
+                            p.text-muted.mb-0 Operating ROSA clusters for SaaS platforms: deployments, upgrades, and troubleshooting
+                    .col-lg-3.col-md-6.text-center
+                        .mt-5
+                            .mb-2
+                                i.bi-graph-up.fs-1.text-primary
+                            h3.h4.mb-2 Observability
+                            p.text-muted.mb-0 Monitoring and alerting with Instana and Grafana to keep services reliable
+                    .col-lg-3.col-md-6.text-center
+                        .mt-5
+                            .mb-2
+                                i.bi-cpu.fs-1.text-primary
+                            h3.h4.mb-2 Agentic AI
+                            p.text-muted.mb-0 Automating SRE workflows with Claude, MCP servers, and custom Skills
 
         // Work Experience
         section#experience.page-section.bg-light
@@ -268,7 +304,8 @@ html(lang='en')
                                             img(src='assets/img/certifications/claude-developer.png', alt='Claude Certified Developer - Foundations Badge', style='width: 80px; height: 80px; object-fit: contain;')
                                         h5.card-title.mb-3 Claude Certified Developer – Foundations
                                         p.card-text.small.text-muted.mb-2
-                                            | Claude API · Claude Code · MCP
+                                            strong ID:
+                                            |  d66db4ff-bc0b-4d01-acde-cba2365a66fb
                                         p.card-text.small Anthropic
 
         // Repositories
@@ -316,7 +353,9 @@ html(lang='en')
         footer.bg-light.py-5
             .container.px-4.px-lg-5
                 .small.text-center.text-muted
-                    | Copyright &copy; 2024 - Brandon Rodriguez | DevOps Engineer
+                    | Copyright &copy; 
+                    span#year 2026
+                    |  - Brandon Rodriguez | Site Reliability Engineer
 
         // Bootstrap core JS
         script(src='https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js')
@@ -326,10 +365,5 @@ html(lang='en')
 
         // Core theme JS
         script(src='js/scripts.js')
-
-        // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
-        // * *                               SB Forms JS                               * *
-        // * * Activate your form at https://startbootstrap.com/solution/contact-forms * *
-        // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
-
-        script(src='https://cdn.startbootstrap.com/sb-forms-latest.js')
+        script.
+            document.getElementById('year').textContent = new Date().getFullYear();
