@@ -161,7 +161,7 @@ html(lang='en')
         main.container.wrap
 
             //- ---------- Hero ----------
-            header.hero.reveal
+            header.hero
                 .hero-avatar(aria-hidden='true')
                     //- Placeholder: replace with img(src='assets/img/profile.jpg', alt='Brandon Rodriguez')
                     span BR
@@ -172,11 +172,7 @@ html(lang='en')
                     h1 Brandon Rodriguez
                     p.hero-role Site Reliability Engineer · 9+ years
                     p.hero-pitch
-                        | I keep critical SaaS platforms reliable on
-                        strong OpenShift, AWS and IBM Cloud
-                        | , automate everything as code, and build
-                        strong Agentic AI automation with Claude
-                        | .
+                        | I keep critical SaaS platforms reliable on #[strong OpenShift, AWS and IBM Cloud], automate everything as code, and build #[strong Agentic AI automation with Claude].
                     .hero-actions
                         button.btn-x.btn-primary-x(type='button', onclick='window.print()')
                             i.bi-download
@@ -189,7 +185,7 @@ html(lang='en')
                             | Email
 
             //- ---------- Stats ----------
-            section.stats.reveal(aria-label='Highlights')
+            section.stats(aria-label='Highlights')
                 each s in stats
                     .stat
                         .stat-value= s.value
