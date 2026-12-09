@@ -376,6 +376,66 @@ h1, h2, h3, h4 { color: var(--text); font-family: var(--font); letter-spacing: -
   .block-title::after { transform: none; }
 }
 
+// ---------- Animated background canvas ----------
+#bg-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .9; }
+
+// ---------- Hover polish ----------
+// Nav links: animated underline
+#mainNav .nav-link:not(.nav-cta) {
+  position: relative;
+  &::after {
+    content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  &:hover::after, &.active::after { transform: scaleX(1); }
+}
+#mainNav .nav-cta { transition: background .2s, color .2s, transform .2s; &:hover { background: var(--accent); color: var(--accent-ink) !important; transform: translateY(-1px); } }
+#mainNav .navbar-brand .brand-mark { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
+#mainNav .navbar-brand:hover .brand-mark { transform: rotate(-10deg) scale(1.1); box-shadow: 0 0 18px rgba(94, 234, 212, .5); }
+
+// Buttons: lift + glow
+.btn-x { transition: transform .2s ease, background .2s, border-color .2s, color .2s, box-shadow .25s; }
+.btn-x:hover { transform: translateY(-2px) scale(1.03); }
+.btn-primary-x:hover { box-shadow: 0 10px 30px rgba(94, 234, 212, .35); }
+.btn-ghost-x:hover { background: var(--accent-soft); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.btn-x i { transition: transform .25s ease; }
+.btn-x:hover i { transform: scale(1.18); }
+
+// Avatar
+.hero-avatar { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.hero-avatar:hover { transform: scale(1.05) rotate(-3deg); }
+.hero-avatar:hover::before { animation-duration: 1.6s; }
+
+// Stats
+.stat { transition: background .25s; }
+.stat .stat-value { transition: color .25s, transform .3s cubic-bezier(.34, 1.56, .64, 1); display: inline-block; }
+.stat:hover { background: var(--bg-elev-2); }
+.stat:hover .stat-value { color: var(--accent); transform: scale(1.12); }
+
+// Chips: color change + small pop
+.chips li { transition: transform .2s ease, background .2s, border-color .2s, color .2s; cursor: default; }
+.chips li:hover { transform: translateY(-2px) scale(1.06); color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+
+// Timeline card
+.tl-body { transition: transform .3s ease, border-color .25s, box-shadow .3s, background .3s; }
+.tl-item:hover .tl-body { transform: translateX(6px); border-color: rgba(94, 234, 212, .45); background: var(--bg-elev-2); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
+.tl-item:hover .tl-dates { color: var(--accent); border-color: var(--accent-soft); }
+.tl-dates { transition: color .25s, border-color .25s; }
+.tl-bullets li { transition: color .2s, transform .2s; }
+.tl-bullets li:hover { color: var(--text); transform: translateX(3px); }
+
+// Certificates
+.cert:hover { border-color: rgba(94, 234, 212, .45); box-shadow: 0 12px 34px rgba(0, 0, 0, .3); h3 { color: var(--accent); } }
+.cert h3 { transition: color .25s; }
+
+// Block titles
+.block-title .num { transition: color .25s, transform .3s; display: inline-block; }
+.block:hover .block-title .num { transform: translateY(-2px); color: #a5b4fc; }
+
+// Footer / generic links
+.footer a, .card-link { transition: color .2s; }
+.card-link:hover { color: #99f6e4; }
+
 // ---------- Print = PDF CV ----------
 @media print {
   @page { margin: 14mm; }
@@ -398,7 +458,7 @@ h1, h2, h3, h4 { color: var(--text); font-family: var(--font); letter-spacing: -
   .tl-bullets { color: #222; }
   .chips li { background: none; border: 1px solid #ccc; color: #333; }
   .projects { grid-template-columns: 1fr; }
-  .card-media, .bg-orbs, .scroll-progress { display: none !important; }
+  .card-media, .bg-orbs, .scroll-progress, #bg-canvas { display: none !important; }
   .grid-4 { grid-template-columns: 1fr 1fr; }
   .cert img { width: 36px; height: 36px; }
   .contact { margin-bottom: 0; text-align: left; h2 { font-size: 14pt; } p { margin: 4px 0; } }

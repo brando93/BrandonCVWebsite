@@ -89,3 +89,89 @@ window.addEventListener('DOMContentLoaded', () => {
     const y = document.getElementById('year');
     if (y) y.textContent = new Date().getFullYear();
 });
+
+//
+// Animated background: drifting node network that reacts to the cursor.
+// Pauses when the tab is hidden; disabled for prefers-reduced-motion.
+//
+(function () {
+    const canvas = document.getElementById('bg-canvas');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const COLORS = ['94,234,212', '129,140,248', '56,189,248'];
+    const LINK = 140, MOUSE_R = 180;
+    let w, h, nodes = [], mouse = { x: -9999, y: -9999 }, raf = null, t = 0;
+
+    function resize() {
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * DPR; canvas.height = h * DPR;
+        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const count = Math.round(Math.min(90, (w * h) / 16000));
+        nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.6 + 0.8,
+            c: COLORS[Math.floor(Math.random() * COLORS.length)],
+            phase: Math.random() * Math.PI * 2
+        }));
+    }
+
+    function frame() {
+        t += 0.016;
+        ctx.clearRect(0, 0, w, h);
+
+        for (const n of nodes) {
+            // cursor: gentle repulsion
+            const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
+            if (d < MOUSE_R && d > 0) {
+                const f = (1 - d / MOUSE_R) * 0.6;
+                n.x += (dx / d) * f; n.y += (dy / d) * f;
+            }
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < -20) n.x = w + 20; if (n.x > w + 20) n.x = -20;
+            if (n.y < -20) n.y = h + 20; if (n.y > h + 20) n.y = -20;
+        }
+
+        // links
+        for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+                const b = nodes[j];
+                const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+                if (d2 < LINK * LINK) {
+                    const o = (1 - Math.sqrt(d2) / LINK) * 0.22;
+                    ctx.strokeStyle = `rgba(${a.c},${o})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+            }
+            // link to cursor
+            const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+            if (md < MOUSE_R) {
+                ctx.strokeStyle = `rgba(94,234,212,${(1 - md / MOUSE_R) * 0.45})`;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+            }
+        }
+
+        // nodes (twinkle)
+        for (const n of nodes) {
+            const glow = 0.55 + Math.sin(t * 1.5 + n.phase) * 0.35;
+            ctx.fillStyle = `rgba(${n.c},${glow})`;
+            ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+    }
+
+    function start() { if (!raf) raf = requestAnimationFrame(frame); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    resize();
+    start();
+})();
