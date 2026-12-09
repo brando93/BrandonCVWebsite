@@ -86,6 +86,18 @@
       featured: true
     },
     {
+      icon: 'bi-terminal-split', title: 'RHCE Killer', badge: 'Hobby', badgeClass: 'badge-hobby',
+      text: 'The hardest EX294 (RHCE / Ansible) practice lab: 21 exams with 320+ exercises and an auto-grader with 390+ checks. One "make up" provisions a 3-node Rocky Linux lab on AWS with Terraform using Spot instances (~$0.05/hr), and "make destroy" tears it down cleanly.',
+      tech: ['Ansible','Terraform','AWS EC2 Spot','Bash','Make','Rocky Linux'],
+      link: 'https://github.com/brando93/rhce-killer'
+    },
+    {
+      icon: 'bi-wallet2', title: 'FinCompanionAI', badge: 'Hobby', badgeClass: 'badge-hobby',
+      text: 'A behavior-driven financial companion: "Know before you spend." It learns how you earn and spend from your financial emails and gives real-time guidance on how much you can spend today, instead of just tracking money.',
+      tech: ['TypeScript','React','Vite','Tailwind','Supabase','Vercel'],
+      link: null, note: 'Private repository'
+    },
+    {
       icon: 'bi-globe2', title: 'This website – CV as Code',
       text: 'Static site built with Pug/SCSS, hosted on S3 and provisioned with Terraform. GitHub Actions deploys every branch to DEV and master to PROD.',
       tech: ['Terraform','AWS S3','GitHub Actions','Pug/SCSS'],
@@ -236,7 +248,7 @@ html(lang='en')
                                 .card-top
                                     i.card-icon(class=pr.icon)
                                     if pr.badge
-                                        span.badge-wip= pr.badge
+                                        span(class=pr.badgeClass || 'badge-wip')= pr.badge
                                 h3= pr.title
                                 p= pr.text
                                 ul.chips
@@ -246,6 +258,10 @@ html(lang='en')
                                     a.card-link(href=pr.link, target='_blank', rel='noopener')
                                         | View on GitHub 
                                         i.bi-arrow-up-right
+                                else if pr.note
+                                    span.card-note
+                                        i.bi-lock
+                                        |  #{pr.note}
 
             //- ---------- Certifications ----------
             section#certifications.block.reveal

@@ -254,6 +254,15 @@ h1, h2, h3, h4 { color: var(--text); font-family: var(--font); letter-spacing: -
   animation: wip-pulse 2.4s ease-in-out infinite;
 }
 
+.badge-hobby {
+  font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .06em;
+  padding: 3px 10px; border-radius: 999px;
+  color: #a5b4fc; background: rgba(129, 140, 248, .1); border: 1px solid rgba(129, 140, 248, .3);
+  transition: background .2s, color .2s;
+}
+.card-x:hover .badge-hobby { background: #818cf8; color: #0b0f17; }
+.card-note { font-size: .85rem; color: var(--muted); margin-top: 4px; i { margin-right: 2px; } }
+
 // Featured project spans the full row, media beside text
 .card-featured {
   grid-column: 1 / -1;
